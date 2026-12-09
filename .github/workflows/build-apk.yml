@@ -1,6 +1,7 @@
 name: Build Android APK
 
 # Trigger from a phone browser: GitHub repo > Actions > "Build Android APK" > Run workflow.
+# (The Run workflow button only appears once this file is on the default branch.)
 on:
   workflow_dispatch:
     inputs:
@@ -10,6 +11,7 @@ on:
         default: ""
   push:
     tags: ["v*"]
+    branches: ["feat/**"]  # lets a feature branch build an APK before it is merged
 
 permissions:
   contents: write
