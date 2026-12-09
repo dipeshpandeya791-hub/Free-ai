@@ -42,7 +42,7 @@ export default function ProjectsScreen({ navigation }: any) {
       <FlatList
         data={items} numColumns={2} keyExtractor={(v) => v.id} refreshing={list.loading} onRefresh={list.reload}
         columnWrapperStyle={{ gap: space.md }} contentContainerStyle={{ padding: space.lg, gap: space.md, paddingBottom: 100 }}
-        ListEmptyComponent={list.loading ? null : <Empty icon="videocam-outline" text={baseUrl ? 'No videos yet.' : 'Set your server address in Profile to see your videos.'} />}
+        ListEmptyComponent={list.loading ? undefined : <Empty icon="videocam-outline" text={baseUrl ? 'No videos yet.' : 'Set your server address in Profile to see your videos.'} />}
         renderItem={({ item }) => (
           <View style={{ flex: 1 }}>
             <Pressable onLongPress={() => confirmDelete(item.id)} onPress={() => navigation.navigate('Result', { videoId: item.id })}>
