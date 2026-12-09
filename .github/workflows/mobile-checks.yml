@@ -1,0 +1,28 @@
+name: Mobile checks
+
+on:
+  push:
+    paths: ["mobile/**", ".github/workflows/mobile-checks.yml"]
+  pull_request:
+    paths: ["mobile/**"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+      - name: Align packages with the installed Expo SDK
+        run: npx expo install --fix -- --legacy-peer-deps
+      - name: Unit tests (pure helpers)
+        run: npm test
+      - name: Type check
+        run: npm run typecheck
