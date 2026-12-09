@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Free AI Video Studio",
+    "slug": "free-ai-video-studio",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#070B1F",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#070B1F"
+    },
+    "android": {
+      "package": "com.dipesh.freeaivideostudio",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#070B1F"
+      },
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO"
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA"
+      ]
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        { "photosPermission": "Free AI Video Studio needs access to your photos so you can animate an image." }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Free AI Video Studio to save generated videos to your gallery.",
+          "savePhotosPermission": "Allow Free AI Video Studio to save generated videos to your gallery.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      [
+        "expo-video",
+        { "supportsBackgroundPlayback": false, "supportsPictureInPicture": false }
+      ]
+    ],
+    "extra": {
+      "defaultApiUrl": ""
+    }
+  }
+}

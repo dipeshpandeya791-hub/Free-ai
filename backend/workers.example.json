@@ -1,0 +1,14 @@
+{
+  "_readme": "Copy to workers.json. One entry per ComfyUI worker. The bearer token is read from the environment variable named in token_env, never stored here. Put every worker behind HTTPS and an authenticating proxy or tunnel. Never expose a bare ComfyUI port to the internet.",
+  "workers": [
+    {
+      "id": "my-gpu-1",
+      "provider": "comfyui",
+      "category": "user_connected",
+      "endpoint": "https://comfy.example.com",
+      "token_env": "WORKER_MY_GPU_1_TOKEN",
+      "paid": false,
+      "enabled": true
+    }
+  ]
+}

@@ -33,3 +33,18 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Backend
+backend/.env
+backend/workers.json
+backend/data/
+__pycache__/
+.pytest_cache/
+tests/.tmp_data/
+
+# Mobile
+mobile/node_modules/
+mobile/.expo/
+mobile/android/
+mobile/ios/
+mobile/dist/

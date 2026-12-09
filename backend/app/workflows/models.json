@@ -1,0 +1,66 @@
+{
+  "_note": "Every model ships DISABLED. An administrator enables one by adding its id to FREEAI_ENABLED_MODELS after reading the code AND weights licenses. GPU memory figures are approximate community-reported values, not guarantees. A model with no workflow files cannot be run.",
+  "models": [
+    {
+      "id": "ltx-video-2b",
+      "name": "LTX-Video 2B",
+      "repository_url": "https://github.com/Lightricks/LTX-Video",
+      "weights_url": "https://huggingface.co/Lightricks/LTX-Video",
+      "version": "0.9.5",
+      "license": {
+        "code": "Apache-2.0",
+        "weights": "Check the license on the weights page for the exact checkpoint you install",
+        "reviewed": false
+      },
+      "tasks": ["text_to_video", "image_to_video"],
+      "min_gpu_memory_gb": 12,
+      "resolutions": ["768x448", "448x768", "512x512"],
+      "max_clip_seconds": 5,
+      "fps": 24,
+      "workflows": {"text_to_video": "ltx_t2v", "image_to_video": "ltx_i2v"},
+      "required_models": ["ltx-video-2b-v0.9.5.safetensors", "t5xxl_fp16.safetensors"],
+      "required_nodes": ["CheckpointLoaderSimple", "CLIPLoader", "CLIPTextEncode", "LTXVConditioning", "EmptyLTXVLatentVideo", "LTXVScheduler", "KSamplerSelect", "SamplerCustom", "VAEDecode", "CreateVideo", "SaveVideo"],
+      "required_nodes_by_task": {"image_to_video": ["LoadImage", "LTXVImgToVideo"]}
+    },
+    {
+      "id": "wan-2.2",
+      "name": "Wan 2.2",
+      "repository_url": "https://github.com/Wan-Video/Wan2.2",
+      "weights_url": "https://huggingface.co/Wan-AI",
+      "version": "2.2",
+      "license": {
+        "code": "Apache-2.0",
+        "weights": "Check the license on the weights page before enabling",
+        "reviewed": false
+      },
+      "tasks": ["text_to_video", "image_to_video"],
+      "min_gpu_memory_gb": 24,
+      "resolutions": ["832x480", "480x832"],
+      "max_clip_seconds": 5,
+      "fps": 16,
+      "workflows": {},
+      "required_models": [],
+      "required_nodes": []
+    },
+    {
+      "id": "hunyuan-video",
+      "name": "HunyuanVideo",
+      "repository_url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "weights_url": "https://huggingface.co/tencent/HunyuanVideo",
+      "version": "1.0",
+      "license": {
+        "code": "See repository LICENSE",
+        "weights": "Tencent Hunyuan Community License: has territory and usage restrictions, read it before enabling",
+        "reviewed": false
+      },
+      "tasks": ["text_to_video"],
+      "min_gpu_memory_gb": 24,
+      "resolutions": ["848x480", "480x848"],
+      "max_clip_seconds": 5,
+      "fps": 24,
+      "workflows": {},
+      "required_models": [],
+      "required_nodes": []
+    }
+  ]
+}
